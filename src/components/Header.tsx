@@ -13,8 +13,8 @@ export function Header() {
   const isEn = lang === "en";
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F7EFE5] border-b-[6px] border-[#27241F]">
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8 md:justify-center">
+    <header className="sticky top-0 z-40 bg-[#F7EFE5] border-b-[5px] border-[#27241F]">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8 md:py-6 md:justify-center">
         {/* Mobile brand title */}
         <a
           href="#home"

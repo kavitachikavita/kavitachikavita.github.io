@@ -480,13 +480,12 @@ export function EditorialSinglePage({
 
   return (
     <>
-      {/* 1. HERO SPLIT */}
-      <section
-        id="home"
-        className="relative grid min-h-[600px] overflow-hidden lg:min-h-0 lg:grid-cols-2"
-      >
-        {/* Left 50% on desktop / Blurred overlapping backdrop on mobile */}
-        <div className="absolute inset-0 bg-[#F7EFE5] lg:static">
+      {/* 1. HERO SPLIT
+          - Desktop (lg+): 50/50 split with full uncropped portrait on left + text & social icons on right
+          - Mobile (<lg): Sharp portrait sized to phone height on top, with name, subtitle, social icons, and CTA all visible below above the fold */}
+      <section id="home" className="grid lg:grid-cols-2">
+        {/* Left 50% on desktop / Top proportioned portrait on mobile */}
+        <div className="h-[43svh] min-h-[260px] max-h-[370px] overflow-hidden bg-[#F7EFE5] lg:h-auto lg:min-h-0 lg:max-h-none">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={assetPath("/images/kavita-hero.jpg")}
@@ -495,22 +494,18 @@ export function EditorialSinglePage({
                 ? "Kavita Shinde — poetess and writer behind Kavitachi_kavita"
                 : "कविता शिंदे — कविताची कविता कवयित्री व लेखिका"
             }
-            className="block h-full w-full object-cover object-top max-lg:scale-105 max-lg:opacity-45 max-lg:blur-[4px] lg:h-auto"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[#F7EFE5]/60 lg:hidden"
+            className="block h-full w-full object-cover object-top lg:h-auto"
           />
         </div>
 
-        {/* Right 50% on desktop / Overlapping foreground content on mobile */}
-        <div className="relative z-10 flex flex-col items-center justify-center px-6 py-20 text-center sm:px-12 lg:bg-[#F7EFE5] lg:py-24">
-          <h1 className="font-serif text-4xl font-normal leading-[1.3] text-[#27241F] sm:text-[50px]">
+        {/* Right 50% on desktop / Bottom hero block on mobile */}
+        <div className="literary-paper-texture flex flex-col items-center justify-center px-5 py-7 text-center sm:px-10 lg:px-12 lg:py-24">
+          <h1 className="font-serif text-[30px] font-normal leading-[1.25] text-[#27241F] sm:text-4xl lg:text-[50px]">
             {isEn ? "Hi, I'm Kavita Shinde" : "नमस्कार, मी कविता शिंदे"}
           </h1>
 
           <p
-            className={`mt-7 text-xl font-normal leading-[2] text-[#27241F] sm:text-[26px] ${
+            className={`mt-3 text-base font-normal leading-[1.7] text-[#27241F] sm:text-xl lg:mt-7 lg:text-[26px] lg:leading-[2] ${
               isEn ? "font-serif tracking-[0.06em] uppercase" : "font-serif"
             }`}
           >
@@ -529,14 +524,14 @@ export function EditorialSinglePage({
             )}
           </p>
 
-          <p className="mt-3 font-serif text-sm text-[#8E2F3A] sm:text-base">
+          <p className="mt-2 font-serif text-xs text-[#8E2F3A] sm:text-sm lg:mt-3 lg:text-base">
             {isEn ? SITE_CONFIG.englishTagline : SITE_CONFIG.tagline}
           </p>
 
-          {/* Instagram, YouTube & Facebook icons beside the photo */}
+          {/* Instagram, YouTube & Facebook icons */}
           <div
             aria-label={isEn ? "Social profiles" : "सोशल मीडिया"}
-            className="mt-6 flex items-center justify-center gap-4 text-[#4A5436]"
+            className="mt-4 flex items-center justify-center gap-3.5 text-[#4A5436] lg:mt-6 lg:gap-4"
           >
             <a
               href={SITE_CONFIG.social.instagram.url}
@@ -544,9 +539,9 @@ export function EditorialSinglePage({
               rel="noopener noreferrer"
               aria-label="Instagram @kavitachi_kavita"
               title="Instagram · @kavitachi_kavita"
-              className="inline-flex h-10 w-10 items-center justify-center border border-[#4A5436]/30 bg-white/80 text-[#4A5436] transition-colors hover:border-[#4A5436] hover:bg-[#4A5436] hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center border border-[#4A5436]/30 bg-white/85 text-[#4A5436] transition-colors hover:border-[#4A5436] hover:bg-[#4A5436] hover:text-white lg:h-10 lg:w-10"
             >
-              <InstagramIcon className="h-5 w-5" />
+              <InstagramIcon className="h-4 w-4 lg:h-5 lg:w-5" />
             </a>
 
             <a
@@ -555,9 +550,9 @@ export function EditorialSinglePage({
               rel="noopener noreferrer"
               aria-label="YouTube @kavitachi_kavita"
               title="YouTube · @kavitachi_kavita"
-              className="inline-flex h-10 w-10 items-center justify-center border border-[#4A5436]/30 bg-white/80 text-[#4A5436] transition-colors hover:border-[#4A5436] hover:bg-[#4A5436] hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center border border-[#4A5436]/30 bg-white/85 text-[#4A5436] transition-colors hover:border-[#4A5436] hover:bg-[#4A5436] hover:text-white lg:h-10 lg:w-10"
             >
-              <YouTubeIcon className="h-5 w-5" />
+              <YouTubeIcon className="h-4 w-4 lg:h-5 lg:w-5" />
             </a>
 
             <a
@@ -566,15 +561,15 @@ export function EditorialSinglePage({
               rel="noopener noreferrer"
               aria-label="Facebook Kavitachi Kavita"
               title="Facebook · कविताची कविता"
-              className="inline-flex h-10 w-10 items-center justify-center border border-[#4A5436]/30 bg-white/80 text-[#4A5436] transition-colors hover:border-[#4A5436] hover:bg-[#4A5436] hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center border border-[#4A5436]/30 bg-white/85 text-[#4A5436] transition-colors hover:border-[#4A5436] hover:bg-[#4A5436] hover:text-white lg:h-10 lg:w-10"
             >
-              <FacebookIcon className="h-5 w-5" />
+              <FacebookIcon className="h-4 w-4 lg:h-5 lg:w-5" />
             </a>
           </div>
 
           <a
             href="#about"
-            className="mt-8 inline-block border border-[#27241F] bg-white/50 px-6 py-3 text-xs font-light tracking-[0.15em] text-[#27241F] uppercase transition-colors hover:border-[#4A5436] hover:bg-[#4A5436] hover:text-white lg:bg-transparent"
+            className="mt-5 inline-block border border-[#27241F] px-5 py-2.5 text-xs font-light tracking-[0.15em] text-[#27241F] uppercase transition-colors hover:border-[#4A5436] hover:bg-[#4A5436] hover:text-white lg:mt-8 lg:px-6 lg:py-3"
           >
             {isEn ? "ABOUT ME >" : "माझ्याविषयी >"}
           </a>
