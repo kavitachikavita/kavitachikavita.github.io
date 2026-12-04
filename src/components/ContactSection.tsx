@@ -54,10 +54,13 @@ export function ContactSection() {
 
     const fullName = l ? `${f} ${l}` : f;
     let deliveredViaEmail = false;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
 
     try {
       const res = await fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -81,6 +84,7 @@ export function ContactSection() {
     } catch {
       deliveredViaEmail = false;
     } finally {
+      clearTimeout(timeoutId);
       setSubmitting(false);
     }
 
