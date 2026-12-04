@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# कविताची कविता (Kavitachi Kavita)
 
-## Getting Started
+**"सहज सुचलं म्हणून.....✍️"**
 
-First, run the development server:
+आई **कविता** हिने लिहिलेल्या मराठी कविता, तिच्या YouTube चॅनलवरील सादरीकरणे आणि निवडक ब्लॉग्ससाठी तयार केलेली शांत, मिनिमलिस्ट एक-पानी (Single-Page) वेबसाइट.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## रचना आणि विभाग (Page Structure)
+1. **परिचय (About):** आई कविता हिची ओळख आणि सोशल मीडिया दुवे (YouTube, Instagram, ShareChat).
+2. **YouTube व्हिडिओ:** `@kavitachi_kavita` चॅनलवरील ताजे व्हिडिओ बिल्ड-टाइम RSS फीड (`UCi1zaiFXNwl_slWRJSSHWCw`) मधून थेट प्ले करण्यायोग्य स्वरूपात.
+3. **वाचनीय कविता (Kavita in Text Format):** सर्व कविता थेट वाचनीय स्वरूपात, विषय फिल्टर, शोध आणि कवितेसोबत व्हिडिओ पाहण्याच्या पर्यायासह.
+4. **ब्लॉग (Blogs):** निवडक लेख व आठवणी.
+
+---
+
+## नवीन कविता किंवा ब्लॉग कसा जोडायचा?
+
+`/content/posts/` फोल्डरमध्ये नवीन `.mdx` फाईल तयार करा:
+
+```yaml
+---
+title: "कवितेचे शीर्षक"
+titleEn: "Optional English Title"
+slug: "kaviteche-shirshak"
+date: "2026-12-01"
+type: "kavita" # पर्याय: "kavita" | "blog"
+category: "भावस्पर्शी" # पर्याय: "प्रेम" | "निसर्ग" | "भावस्पर्शी" | "सण-उत्सव" | "सामाजिक"
+youtubeId: "Fgf6Lg3Uo-E" # ऐच्छिक (Optional YouTube Video ID)
+videoOrientation: "portrait" # "landscape" (16:9) किंवा "portrait" (9:16)
+excerpt: "कवितेचा संक्षिप्त परिचय..."
+excerptEn: "Optional English summary..."
+authorNote: "लेखिकेचे मनोगत..."
+authorNoteEn: "Optional English author note..."
+---
+
+येथे तुमची कविता किंवा लेख लिहा...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## लोकल डेव्हलपमेंट आणि मोफत डिप्लॉयमेंट
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+प्रॉडक्शन स्टॅटिक बिल्ड (`out/`):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Cloudflare Pages:** Build command `npm run build`, Output directory `out`
+- **Vercel:** रिपॉझिटरी इम्पोर्ट करा; स्टॅटिक `out/` आपोआप डिप्लॉय होईल.

@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --blush: #f7efe5;
+  --blush-soft: #fbf7f2;
+  --white: #ffffff;
+  --ink: #27241f;
+  --ink-secondary: #575047;
+  --ink-muted: #82796e;
+  --olive: #4a5436;
+  --gold: #9a7134;
+  --accent: #8e2f3a;
+  --accent-hover: #70222b;
+  --border-warm: #c9bfb2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-blush: var(--blush);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-olive: var(--olive);
+  --font-serif: var(--font-noto-serif-devanagari), var(--font-forum), Georgia, serif;
+  --font-sans: var(--font-noto-sans-devanagari), var(--font-jakarta), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background-color: var(--white);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(142, 47, 58, 0.14);
+  color: var(--accent-hover);
+}
+
+/* Subtle Marathi handmade cotton-paper texture matching warm plaster & teakwood tones */
+.literary-paper-texture {
+  background-color: var(--blush);
+  background-image:
+    radial-gradient(rgba(39, 36, 31, 0.025) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Literary Devanagari Poetry Typography */
+.poem-prose {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  font-size: clamp(1.08rem, 1.02rem + 0.25vw, 1.2rem);
+  line-height: 2.05;
+}
+
+.poem-prose p {
+  white-space: pre-line;
+  margin-bottom: 1.4rem;
+}
+
+.poem-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.poem-prose blockquote {
+  border-left: 2px solid var(--olive);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  color: var(--ink-secondary);
+}
+
+/* Literary Prose Typography for Blogs */
+.article-prose {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.95;
+}
+
+.article-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.article-prose p {
+  margin-bottom: 1.25rem;
+}
+
+.article-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 1rem 0 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li {
+  padding-left: 0.25rem;
+  line-height: 1.85;
+}
+
+.article-prose blockquote {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  background-color: var(--blush);
+  border-left: 2px solid var(--olive);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  color: var(--ink);
+}
+
+.article-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.article-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.article-prose a:hover {
+  color: var(--accent-hover);
 }
