@@ -28,7 +28,7 @@ export const SITE_CONFIG = {
     "कविताची कविता — कविता शिंदे यांच्या स्वतःच्या मराठी कविता, YouTube व Instagram काव्य-रील्स. सहज सुचलं म्हणून.....✍️",
   englishDescription:
     "Kavitachi_kavita — Original Marathi poetry, YouTube Shorts & Instagram Reels by Kavita Shinde.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://kavitachi-kavita.pages.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://kavitachikavita.github.io",
   author: "कविता शिंदे (कविताची कविता)",
   contactEmail: "kavitapshinde24@gmail.com",
   locale: "mr_IN",
