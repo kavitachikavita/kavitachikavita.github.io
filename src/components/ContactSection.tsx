@@ -18,7 +18,8 @@ interface SubmittedMessage {
   deliveredViaEmail: boolean;
 }
 
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SITE_CONFIG.contactEmail}`;
+const FORMSUBMIT_ENDPOINT =
+  "https://formsubmit.co/ajax/00ff60f430f2ba862e8552d4cddb1137";
 
 export function ContactSection() {
   const { lang } = useLanguage();
