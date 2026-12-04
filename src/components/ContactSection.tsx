@@ -15,7 +15,10 @@ interface SubmittedMessage {
   lastName: string;
   email: string;
   message: string;
+  deliveredViaEmail: boolean;
 }
+
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SITE_CONFIG.contactEmail}`;
 
 export function ContactSection() {
   const { lang } = useLanguage();
@@ -25,11 +28,12 @@ export function ContactSection() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState<SubmittedMessage | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const f = firstName.trim();
     const l = lastName.trim();
@@ -46,7 +50,47 @@ export function ContactSection() {
     }
 
     setErrorMsg("");
-    setSubmitted({ firstName: f, lastName: l, email: em, message: msg });
+    setSubmitting(true);
+
+    const fullName = l ? `${f} ${l}` : f;
+    let deliveredViaEmail = false;
+
+    try {
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: fullName,
+          email: em,
+          message: msg,
+          _subject: `Kavitachi_kavita: Message from ${fullName}`,
+          _template: "table",
+        }),
+      });
+
+      if (res.ok) {
+        const data = (await res.json().catch(() => ({}))) as {
+          success?: boolean | string;
+        };
+        deliveredViaEmail =
+          data.success === true || data.success === "true" || res.ok;
+      }
+    } catch {
+      deliveredViaEmail = false;
+    } finally {
+      setSubmitting(false);
+    }
+
+    setSubmitted({
+      firstName: f,
+      lastName: l,
+      email: em,
+      message: msg,
+      deliveredViaEmail,
+    });
     setFirstName("");
     setLastName("");
     setEmail("");
@@ -58,6 +102,14 @@ export function ContactSection() {
       ? `Message for ${SITE_CONFIG.englishName} (${SITE_CONFIG.poetNameEn})\nFrom: ${submitted.firstName} ${submitted.lastName}\nEmail: ${submitted.email}\n\n${submitted.message}`
       : `${SITE_CONFIG.name} (${SITE_CONFIG.poetNameMr}) साठी निरोप\nनाव: ${submitted.firstName} ${submitted.lastName}\nईमेल: ${submitted.email}\n\n${submitted.message}`
     : "";
+
+  const mailtoHref = submitted
+    ? `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
+        isEn
+          ? `Message from ${submitted.firstName} via Kavitachi_kavita`
+          : `कविताची कविता: ${submitted.firstName} यांचा निरोप`,
+      )}&body=${encodeURIComponent(formattedMessage)}`
+    : `mailto:${SITE_CONFIG.contactEmail}`;
 
   const handleCopy = async () => {
     if (!formattedMessage) return;
@@ -99,11 +151,22 @@ export function ContactSection() {
 
               <p className="mt-3 text-sm font-light leading-[1.85] text-[#575047]">
                 {isEn
-                  ? "Follow Kavita's latest Marathi poems and reels across her official social channels, or send a note directly using the form."
-                  : "कविताच्या नवीन मराठी कविता, रील्स आणि व्हिडिओ पाहण्यासाठी खालील अधिकृत माध्यमांवर नक्की जोडून घ्या किंवा थेट निरोप पाठवा."}
+                  ? "Follow Kavita's latest Marathi poems and reels across her official social channels, or send a note directly to her email using the form."
+                  : "कविताच्या नवीन मराठी कविता, रील्स आणि व्हिडिओ पाहण्यासाठी खालील अधिकृत माध्यमांवर नक्की जोडून घ्या किंवा थेट ईमेलवर निरोप पाठवा."}
               </p>
 
               <div className="mt-8 space-y-3 border-t border-[#27241F]/15 pt-6 text-sm">
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="group flex items-center justify-between py-1.5 text-[#27241F] transition-colors hover:text-[#4A5436]"
+                >
+                  <span className="inline-flex items-center gap-3">
+                    <Mail className="h-4 w-4 text-[#4A5436]" />
+                    <span>{SITE_CONFIG.contactEmail}</span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[#82796E] transition-transform group-hover:translate-x-0.5" />
+                </a>
+
                 <a
                   href={SITE_CONFIG.social.instagram.url}
                   target="_blank"
@@ -250,38 +313,47 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="mt-2 w-full bg-[#4A5436] py-3 text-sm font-normal tracking-wide text-white transition-colors hover:bg-[#374027]"
+                disabled={submitting}
+                className="mt-2 w-full bg-[#4A5436] py-3 text-sm font-normal tracking-wide text-white transition-colors hover:bg-[#374027] disabled:opacity-60"
               >
-                {isEn ? "Submit" : "पाठवा"}
+                {submitting
+                  ? isEn
+                    ? "Sending..."
+                    : "पाठवत आहे..."
+                  : isEn
+                    ? "Submit"
+                    : "पाठवा"}
               </button>
             </form>
 
             {submitted && (
               <div className="mx-auto mt-5 max-w-md border border-[#27241F]/20 bg-[#F7EFE5] p-4">
                 <p className="font-serif text-sm font-medium text-[#27241F]">
-                  {isEn
-                    ? `Thank you, ${submitted.firstName}! Your message is ready.`
-                    : `धन्यवाद, ${submitted.firstName}! तुमचा निरोप तयार आहे.`}
+                  {submitted.deliveredViaEmail
+                    ? isEn
+                      ? `Thank you, ${submitted.firstName}! Your message has been sent to ${SITE_CONFIG.contactEmail}.`
+                      : `धन्यवाद, ${submitted.firstName}! तुमचा निरोप ${SITE_CONFIG.contactEmail} वर पाठवला गेला आहे.`
+                    : isEn
+                      ? `Thank you, ${submitted.firstName}! Could not send automatically right now—use the direct options below:`
+                      : `धन्यवाद, ${submitted.firstName}! निरोप थेट पाठवण्यासाठी खालील पर्याय वापरा:`}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex items-center gap-1.5 border border-[#27241F] bg-white px-3 py-1.5 text-xs text-[#27241F] transition-colors hover:bg-[#27241F] hover:text-white"
+                  >
+                    <Mail className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>{isEn ? "Open Email App" : "ईमेल अ‍ॅप उघडा"}</span>
+                  </a>
+
                   <button
                     type="button"
                     onClick={handleWhatsApp}
-                    className="inline-flex items-center gap-1.5 border border-[#27241F] bg-white px-3 py-1.5 text-xs text-[#27241F] transition-colors hover:bg-[#27241F] hover:text-white"
-                  >
-                    <Share2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>{isEn ? "WhatsApp" : "WhatsApp वर पाठवा"}</span>
-                  </button>
-
-                  <a
-                    href={SITE_CONFIG.social.instagram.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 border border-[#27241F]/30 bg-white px-3 py-1.5 text-xs text-[#27241F] transition-colors hover:border-[#27241F]"
                   >
-                    <Mail className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>{isEn ? "Instagram DM" : "Instagram संदेश"}</span>
-                  </a>
+                    <Share2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>{isEn ? "WhatsApp" : "WhatsApp"}</span>
+                  </button>
 
                   <button
                     type="button"

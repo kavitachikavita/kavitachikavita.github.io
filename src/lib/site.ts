@@ -30,6 +30,7 @@ export const SITE_CONFIG = {
     "Kavitachi_kavita — Original Marathi poetry, YouTube Shorts & Instagram Reels by Kavita Shinde.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://kavitachi-kavita.pages.dev",
   author: "कविता शिंदे (कविताची कविता)",
+  contactEmail: "kavitapshinde24@gmail.com",
   locale: "mr_IN",
   social: {
     youtube: {
