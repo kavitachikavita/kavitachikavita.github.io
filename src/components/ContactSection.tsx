@@ -56,7 +56,7 @@ export function ContactSection() {
     const fullName = l ? `${f} ${l}` : f;
     let deliveredViaEmail = false;
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
 
     try {
       const res = await fetch(FORMSUBMIT_ENDPOINT, {
@@ -72,6 +72,7 @@ export function ContactSection() {
           message: msg,
           _subject: `Kavitachi_kavita: Message from ${fullName}`,
           _template: "table",
+          _captcha: "false",
         }),
       });
 
@@ -80,7 +81,7 @@ export function ContactSection() {
           success?: boolean | string;
         };
         deliveredViaEmail =
-          data.success === true || data.success === "true" || res.ok;
+          data.success === true || data.success === "true";
       }
     } catch {
       deliveredViaEmail = false;
