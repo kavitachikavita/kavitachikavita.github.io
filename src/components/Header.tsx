@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { NAV_LINKS, SITE_CONFIG } from "@/lib/site";
+import { NAV_LINKS } from "@/lib/site";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -13,21 +13,14 @@ export function Header() {
   const isEn = lang === "en";
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F7EFE5] border-b-[5px] border-[#27241F]">
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8 md:py-6 md:justify-center">
-        {/* Mobile brand title */}
-        <a
-          href="#home"
-          onClick={() => {
-            setActiveHref("#home");
-            setMobileMenuOpen(false);
-          }}
-          className="font-serif text-base font-normal text-[#27241F] md:hidden"
-        >
-          {isEn ? SITE_CONFIG.englishName : SITE_CONFIG.name}
-        </a>
+    <header className="sticky top-0 z-40 bg-white md:bg-[#F7EFE5] md:border-b-[6px] md:border-[#27241F]">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8 md:py-6 md:justify-center">
+        {/* Mobile: Language toggle cleanly on left (no cluttered brand bar, matching reference) */}
+        <div className="md:hidden">
+          <LanguageToggle />
+        </div>
 
-        {/* Centered editorial menu with vertical dividers */}
+        {/* Centered editorial menu with vertical dividers on desktop */}
         <nav
           aria-label={isEn ? "Primary navigation" : "मुख्य नेव्हिगेशन"}
           className="hidden items-center md:flex"
@@ -58,9 +51,11 @@ export function Header() {
           })}
         </nav>
 
-        {/* Right: Discreet Marathi | EN switcher + Mobile drawer toggle */}
-        <div className="flex items-center gap-3 md:absolute md:right-6">
-          <LanguageToggle />
+        {/* Desktop Language switcher + Mobile borderless hamburger icon matching reference */}
+        <div className="flex items-center md:absolute md:right-6">
+          <div className="hidden md:block">
+            <LanguageToggle />
+          </div>
 
           <button
             type="button"
@@ -75,12 +70,12 @@ export function Header() {
                   ? "मेनू बंद करा"
                   : "मेनू उघडा"
             }
-            className="inline-flex h-9 w-9 items-center justify-center border border-[#27241F]/25 bg-white text-[#27241F] transition-colors hover:border-[#27241F] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center text-[#27241F] transition-colors hover:text-[#4A5436] md:hidden"
           >
             {mobileMenuOpen ? (
-              <X className="h-4 w-4" strokeWidth={1.5} />
+              <X className="h-6 w-6" strokeWidth={1.35} />
             ) : (
-              <Menu className="h-4 w-4" strokeWidth={1.5} />
+              <Menu className="h-6 w-6" strokeWidth={1.35} />
             )}
           </button>
         </div>

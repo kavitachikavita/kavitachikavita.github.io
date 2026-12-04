@@ -22,7 +22,7 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-olive: var(--olive);
-  --font-serif: var(--font-noto-serif-devanagari), var(--font-forum), Georgia, serif;
+  --font-serif: var(--font-forum), var(--font-noto-serif-devanagari), Georgia, serif;
   --font-sans: var(--font-noto-sans-devanagari), var(--font-jakarta), system-ui, sans-serif;
 }
 
